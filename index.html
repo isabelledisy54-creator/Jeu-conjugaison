@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Défi Conjugaison QCM - Cycle 3 / CM2</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts for Cartoon Style -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap" rel="stylesheet">
+  
+  <style>
+    body {
+      font-family: 'Nunito', sans-serif;
+      background-color: #f0f9ff; /* Light playful blue background */
+    }
+    .font-cartoon {
+      font-family: 'Fredoka', sans-serif;
+    }
+    .option-btn {
+      transition: all 0.2s ease-in-out;
+    }
+    .option-btn:not(:disabled):hover {
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between text-slate-800">
+
+  <!-- TOP HEADER -->
+  <header class="bg-indigo-600 text-white shadow-lg px-4 py-3 md:py-4 transition-all">
+    <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <!-- Mascot Owl Mini-Icon -->
+        <div class="bg-yellow-400 p-2 rounded-full shadow-md animate-bounce">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 text-indigo-900" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10zm1.5-15a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0zm-1.5 11.5c-.828 0-1.5-.672-1.5-1.5v-4c0-.828.672-1.5 1.5-1.5s1.5.672 1.5 1.5v4c0 .828-.672 1.5-1.5 1.5z"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="font-cartoon text-2xl md:text-3xl tracking-wide text-yellow-300 drop-shadow-md">Défi-Conjugaison QCM !</h1>
+          <p class="text-xs md:text-sm text-indigo-100 font-semibold">Réviser et comprendre la conjugaison en s'amusant (CM2)</p>
+        </div>
+      </div>
+      
+      <!-- Audio Controls & Help Button -->
+      <div class="flex items-center gap-4">
+        <button onclick="toggleMute()" id="btn-mute" class="bg-indigo-700 hover:bg-indigo-800 p-2.5 rounded-full transition-colors" title="Activer/Désactiver le son">
+          <svg id="icon-sound-on" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+          </svg>
+          <svg id="icon-sound-off" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-red-300 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15zm10.95-6.05l4.243 4.242m0-4.243L16.536 13.2" />
+          </svg>
+        </button>
+        <button onclick="showRules()" class="bg-amber-500 hover:bg-amber-600 font-cartoon px-4 py-2 rounded-xl text-white shadow text-sm transition-transform active:scale-95">
+          Comment jouer ?
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <main class="flex-grow max-w-5xl w-full mx-auto px-4 py-6 flex flex-col gap-6">
+
+    <!-- SCREEN 1: LEVEL SELECTION -->
+    <section id="screen-selection" class="flex-grow flex flex-col justify-center items-center py-4">
+      <div class="bg-white rounded-3xl p-6 md:p-8 shadow-xl max-w-2xl w-full border-4 border-indigo-100">
+        <h2 class="font-cartoon text-3xl text-indigo-600 mb-2 text-center">Choisis ton entraînement !</h2>
+        <p class="text-slate-600 mb-6 text-sm md:text-base text-center font-semibold">Chaque niveau comporte 5 questions avec des verbes des 1er, 2e et 3e groupes !</p>
+        
+        <!-- TIMER OPTION SELECTOR -->
+        <div class="bg-indigo-50/70 border-2 border-indigo-200 rounded-2xl p-4 mb-6 flex flex-col md:flex-row items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <span class="text-3xl">⏱️</span>
+            <div class="text-left">
+              <h4 class="font-cartoon text-indigo-900 text-sm md:text-base">Option Minuteur</h4>
+              <p class="text-xs text-slate-500">Ajoute une limite de temps pour pimenter le jeu !</p>
+            </div>
+          </div>
+          <div class="flex gap-2">
+            <button onclick="selectTimerMode('none')" id="timer-btn-none" class="px-3 py-1.5 rounded-xl text-xs md:text-sm font-bold border-2 transition-all bg-indigo-600 border-indigo-600 text-white shadow-sm">
+              Sans limite
+            </button>
+            <button onclick="selectTimerMode('cool')" id="timer-btn-cool" class="px-3 py-1.5 rounded-xl text-xs md:text-sm font-bold border-2 transition-all bg-white border-indigo-300 text-indigo-700 hover:bg-indigo-50">
+              Cool (20s)
+            </button>
+            <button onclick="selectTimerMode('fast')" id="timer-btn-fast" class="px-3 py-1.5 rounded-xl text-xs md:text-sm font-bold border-2 transition-all bg-white border-indigo-300 text-indigo-700 hover:bg-indigo-50">
+              Rapide (10s)
+            </button>
+          </div>
+        </div>
+
+        <!-- Grid of levels -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+          
+          <!-- Niveau 1 -->
+          <button onclick="startLevel(1)" class="group bg-emerald-50 hover:bg-emerald-100 border-2 border-emerald-300 hover:border-emerald-500 rounded-2xl p-4 transition-all text-left flex items-center justify-between shadow-sm active:scale-95">
+            <div>
+              <span class="font-cartoon text-emerald-800 text-lg block">Le Présent</span>
+              <span class="text-xs text-emerald-600 font-semibold">Les verbes en -er, -ir, -dre et irréguliers</span>
+            </div>
+            <div class="bg-emerald-500 text-white p-2.5 rounded-xl group-hover:scale-110 transition-transform">
+              ⚡
+            </div>
+          </button>
+
+          <!-- Niveau 2 -->
+          <button onclick="startLevel(2)" class="group bg-blue-50 hover:bg-blue-100 border-2 border-blue-300 hover:border-blue-500 rounded-2xl p-4 transition-all text-left flex items-center justify-between shadow-sm active:scale-95">
+            <div>
+              <span class="font-cartoon text-blue-800 text-lg block">L'Imparfait</span>
+              <span class="text-xs text-blue-600 font-semibold">Les terminaisons régulières et radicaux spéciaux</span>
+            </div>
+            <div class="bg-blue-500 text-white p-2.5 rounded-xl group-hover:scale-110 transition-transform">
+              ⏳
+            </div>
+          </button>
+
+          <!-- Niveau 3 -->
+          <button onclick="startLevel(3)" class="group bg-amber-50 hover:bg-amber-100 border-2 border-amber-300 hover:border-amber-500 rounded-2xl p-4 transition-all text-left flex items-center justify-between shadow-sm active:scale-95">
+            <div>
+              <span class="font-cartoon text-amber-800 text-lg block">Le Futur Simple</span>
+              <span class="text-xs text-amber-600 font-semibold">Radicaux irréguliers et verbes en -yer</span>
+            </div>
+            <div class="bg-amber-500 text-white p-2.5 rounded-xl group-hover:scale-110 transition-transform">
+              🚀
+            </div>
+          </button>
+
+          <!-- Niveau 4 -->
+          <button onclick="startLevel(4)" class="group bg-pink-50 hover:bg-pink-100 border-2 border-pink-300 hover:border-pink-500 rounded-2xl p-4 transition-all text-left flex items-center justify-between shadow-sm active:scale-95">
+            <div>
+              <span class="font-cartoon text-pink-800 text-lg block">Le Passé Composé</span>
+              <span class="text-xs text-pink-600 font-semibold">Choix de l'auxiliaire et accords complexes</span>
+            </div>
+            <div class="bg-pink-500 text-white p-2.5 rounded-xl group-hover:scale-110 transition-transform">
+              🧩
+            </div>
+          </button>
+
+          <!-- Niveau 5 -->
+          <button onclick="startLevel(5)" class="group bg-purple-50 hover:bg-purple-100 border-2 border-purple-300 hover:border-purple-500 rounded-2xl p-4 transition-all text-left flex items-center justify-between shadow-sm active:scale-95">
+            <div>
+              <span class="font-cartoon text-purple-800 text-lg block">Le Passé Simple</span>
+              <span class="text-xs text-purple-600 font-semibold">Terminaisons en -a, -i, -u et accents</span>
+            </div>
+            <div class="bg-purple-500 text-white p-2.5 rounded-xl group-hover:scale-110 transition-transform">
+              🖋️
+            </div>
+          </button>
+
+          <!-- Niveau 6 -->
+          <button onclick="startLevel(6)" class="group bg-rose-50 hover:bg-rose-100 border-2 border-rose-300 hover:border-rose-500 rounded-2xl p-4 transition-all text-left flex items-center justify-between shadow-sm active:scale-95 col-span-1 sm:col-span-2">
+            <div>
+              <span class="font-cartoon text-rose-800 text-lg block">Le Grand Mix CM2 👑</span>
+              <span class="text-xs text-rose-600 font-semibold">Es-tu prêt à affronter tous les temps mélangés ?</span>
+            </div>
+            <div class="bg-rose-500 text-white p-2.5 rounded-xl group-hover:scale-110 transition-transform">
+              🌟
+            </div>
+          </button>
+
+        </div>
+
+        <!-- Decorative Companion Intro -->
+        <div class="bg-indigo-50 rounded-2xl p-4 flex gap-4 items-center border border-indigo-100 text-left">
+          <div class="text-4xl">🦉</div>
+          <div>
+            <h4 class="font-cartoon text-indigo-900 text-sm">Le conseil d'Albus :</h4>
+            <p class="text-xs text-indigo-700">Lis bien chaque phrase et repère le sujet avant de choisir ta réponse. Si tu te trompes, je t'expliquerai la règle en détail pour que tu réussisses au prochain coup !</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 2: PLAYING THE QCM -->
+    <section id="screen-game" class="hidden flex-grow flex flex-col gap-6">
+      
+      <!-- Scorebar / Progress indicators -->
+      <div class="bg-white rounded-2xl p-4 shadow-md border-2 border-indigo-100 flex flex-wrap gap-4 items-center justify-between">
+        <div class="flex items-center gap-3">
+          <button onclick="backToMenu()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1.5 rounded-xl text-sm font-semibold flex items-center gap-1 transition-all">
+            ⬅️ Menu
+          </button>
+          <span id="game-level-title" class="font-cartoon text-indigo-600 text-lg md:text-xl">Le Présent</span>
+        </div>
+        
+        <div class="flex items-center gap-4 text-sm md:text-base">
+          <!-- Dynamic Visual Timer Display -->
+          <div id="game-timer-wrapper" class="hidden bg-rose-50 text-rose-700 px-3 py-1.5 rounded-xl font-bold border border-rose-200 flex items-center gap-1.5">
+            <span class="animate-pulse">⏱️</span>
+            <span id="stat-timer" class="font-cartoon text-rose-600">0s</span>
+          </div>
+          <div class="bg-indigo-50 text-indigo-800 px-3 py-1.5 rounded-xl font-bold border border-indigo-100">
+            Question : <span id="stat-progress" class="text-indigo-600 font-cartoon">1/5</span>
+          </div>
+          <div class="bg-emerald-50 text-emerald-800 px-3 py-1.5 rounded-xl font-bold border border-emerald-100">
+            Score : <span id="stat-score" class="text-emerald-600 font-cartoon">0/5</span>
+          </div>
+          <div id="stars-display" class="bg-amber-50 text-amber-800 px-3 py-1.5 rounded-xl font-bold border border-amber-100 flex items-center gap-1">
+            ⭐⭐⭐
+          </div>
+        </div>
+      </div>
+
+      <!-- Question & Companion Area -->
+      <div class="grid grid-cols-1 lg:grid-cols-4 gap-6 items-start">
+        
+        <!-- QCM Block -->
+        <div class="lg:col-span-3 flex flex-col gap-4">
+          
+          <!-- Progress bar -->
+          <div class="w-full bg-slate-200 h-3.5 rounded-full overflow-hidden border border-slate-300">
+            <div id="progress-bar" class="bg-indigo-500 h-full transition-all duration-300" style="width: 20%;"></div>
+          </div>
+
+          <!-- Question Card -->
+          <div class="bg-white rounded-3xl p-6 md:p-8 shadow-lg border-2 border-indigo-100 relative overflow-hidden">
+            <!-- Shrincking Timer Line underneath header when timer is on -->
+            <div id="timer-bar-container" class="absolute top-0 left-0 right-0 h-1.5 bg-rose-100 hidden">
+              <div id="timer-bar" class="h-full bg-rose-500 w-full transition-all duration-1000 linear"></div>
+            </div>
+
+            <div class="flex justify-between items-center mb-2">
+              <span class="text-xs font-extrabold uppercase text-indigo-500 tracking-widest font-cartoon">Phrase à compléter</span>
+              <span id="verb-group-indicator" class="text-xs font-bold text-slate-500 bg-slate-100 px-2 py-1 rounded-lg">Groupe ?</span>
+            </div>
+            
+            <div class="mt-4 mb-8 text-center">
+              <p id="question-text" class="text-xl md:text-2xl font-bold text-slate-800 leading-relaxed">
+                Demain, nous <span class="bg-indigo-50 px-3 py-1 rounded-xl border-2 border-dashed border-indigo-300 text-indigo-600 inline-block font-mono">[manger]</span> une bonne glace.
+              </p>
+            </div>
+
+            <!-- Answers Grid -->
+            <div id="options-container" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <!-- Options injected dynamically by JS -->
+            </div>
+          </div>
+
+          <!-- Interactive Action Button (Suivant) -->
+          <div class="flex justify-end">
+            <button id="btn-next" onclick="nextQuestion()" class="hidden bg-emerald-500 hover:bg-emerald-600 text-white font-cartoon text-lg px-8 py-3.5 rounded-2xl shadow-lg hover:shadow-xl transition-all active:scale-95 flex items-center gap-2">
+              Question suivante ➡️
+            </button>
+          </div>
+        </div>
+
+        <!-- Sidebar Companion Panel -->
+        <div class="lg:col-span-1 bg-white rounded-3xl p-5 shadow-lg border-2 border-indigo-100 flex flex-col gap-4 sticky top-6">
+          <div class="flex items-center gap-3">
+            <span id="companion-avatar" class="text-4xl transition-transform duration-300">🦉</span>
+            <div>
+              <h3 class="font-cartoon text-indigo-900 font-bold">Albus, ton guide</h3>
+              <p class="text-xs text-slate-500 font-semibold">Conseiller conjugaison</p>
+            </div>
+          </div>
+          
+          <!-- Speech bubble -->
+          <div class="relative bg-slate-50 border border-slate-200 rounded-2xl p-4 text-sm min-h-[140px] flex flex-col justify-center shadow-inner">
+            <div id="companion-feedback" class="text-slate-700 leading-relaxed text-xs sm:text-sm">
+              Sélectionne la bonne forme verbale parmi les propositions de gauche ! Je serai là pour t'expliquer les règles.
+            </div>
+            <!-- Arrow pointing left (visually correct on big screens) -->
+            <div class="hidden lg:block absolute -left-3 top-6 w-3 h-3 bg-slate-50 border-l border-b border-slate-200 transform rotate-45"></div>
+          </div>
+
+          <!-- Quick grammar tip -->
+          <div class="bg-indigo-50 rounded-xl p-3 border border-indigo-100">
+            <h4 class="font-cartoon text-xs text-indigo-900 mb-1 flex items-center gap-1">
+              📝 Rappel important :
+            </h4>
+            <p id="level-grammar-tip" class="text-slate-600 text-[11px] leading-relaxed">
+              Astuces et règles s'afficheront ici au début de ton niveau !
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- SCREEN 3: RESULTS / VICTORY -->
+    <section id="screen-victory" class="hidden flex-grow flex flex-col justify-center items-center py-4">
+      <div class="bg-white rounded-3xl p-6 md:p-8 shadow-2xl max-w-xl w-full text-center border-4 border-yellow-400 relative overflow-hidden">
+        
+        <div class="absolute inset-0 pointer-events-none opacity-10 bg-[radial-gradient(#eab308_1px,transparent_1px)] [background-size:16px_16px]"></div>
+
+        <span id="victory-emoji" class="text-6xl block mb-4">🏆</span>
+        <h2 id="victory-title" class="font-cartoon text-3xl md:text-4xl text-emerald-600 mb-2">Félicitations !</h2>
+        <p class="text-slate-600 mb-6 text-sm md:text-base">Tu as terminé ce parcours d'entraînement de conjugaison !</p>
+        
+        <!-- Score Box -->
+        <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-5 mb-8 max-w-md mx-auto">
+          <h3 class="font-cartoon text-amber-800 text-lg mb-2">Ton bilan</h3>
+          
+          <div class="flex justify-around items-center gap-4 py-2">
+            <div>
+              <span class="text-xs text-slate-500 uppercase font-bold tracking-wider">Score final</span>
+              <span id="victory-score" class="block font-cartoon text-3xl text-emerald-600">5 / 5</span>
+            </div>
+            <div class="h-8 w-px bg-amber-200"></div>
+            <div>
+              <span class="text-xs text-slate-500 uppercase font-bold tracking-wider">Évaluation</span>
+              <span id="victory-stars" class="block font-cartoon text-2xl text-amber-500">⭐⭐⭐</span>
+            </div>
+          </div>
+
+          <p id="victory-commentary" class="text-xs text-amber-950 border-t border-amber-200 pt-3 mt-3 leading-relaxed">
+            Excellent travail ! Tu maîtrises parfaitement ce temps. Tu es prêt pour le niveau supérieur !
+          </p>
+        </div>
+
+        <!-- Buttons -->
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <button onclick="backToMenu()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-cartoon px-6 py-3.5 rounded-2xl shadow-md transition-all active:scale-95 text-base">
+            Retourner aux Thèmes
+          </button>
+          <button onclick="restartLevel(currentLevel)" class="bg-emerald-500 hover:bg-emerald-600 text-white font-cartoon px-6 py-3.5 rounded-2xl shadow-md transition-all active:scale-95 text-base">
+            Recommencer ce Défi
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- HOW TO PLAY MODAL -->
+  <div id="modal-rules" class="fixed inset-0 bg-slate-900/60 z-50 flex items-center justify-center p-4 hidden">
+    <div class="bg-white rounded-3xl p-6 max-w-lg w-full shadow-2xl border-4 border-indigo-400 animate-in fade-in zoom-in duration-200">
+      <div class="flex justify-between items-start mb-4">
+        <h3 class="font-cartoon text-2xl text-indigo-700">Comment jouer au QCM ? 📖</h3>
+        <button onclick="hideRules()" class="text-slate-400 hover:text-slate-600 font-bold text-xl">&times;</button>
+      </div>
+      
+      <div class="space-y-3 text-slate-600 text-sm leading-relaxed mb-6">
+        <p>Deviens un véritable champion d'orthographe et de conjugaison grâce à ces règles simples :</p>
+        <ol class="list-decimal pl-5 space-y-2">
+          <li>Une phrase avec un verbe entre parenthèses à conjuguer t'est proposée.</li>
+          <li>L'étiquette t'indique le <strong>groupe du verbe</strong> (1er, 2e ou 3e groupe) pour t'aider.</li>
+          <li>Parmi les <strong>boutons de choix</strong>, sélectionne la forme verbale qui convient.</li>
+          <li>Dès que tu cliques, le résultat s'affiche en couleur : <strong class="text-emerald-600">Vert (Correct)</strong> ou <strong class="text-rose-600">Rouge (Erreur)</strong>.</li>
+          <li><strong>Écoute bien Albus le Hibou !</strong> Il t'explique en direct pourquoi c'est la bonne réponse ou pourquoi tu t'es trompé.</li>
+          <li>Si le minuteur est activé, attention de ne pas laisser le temps s'écouler !</li>
+          <li>Fais un sans-faute pour obtenir les 3 magnifiques étoiles d'Albus ! 🌟</li>
+        </ol>
+      </div>
+
+      <button onclick="hideRules()" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-cartoon py-3 rounded-2xl shadow transition-all">
+        Compris ! C'est parti !
+      </button>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="bg-slate-100 border-t border-slate-200 py-3 text-center text-xs text-slate-500">
+    <div class="max-w-5xl mx-auto px-4">
+      Application Pédagogique Autonome &bull; Cycle 3 (CM2) &bull; Conçu avec passion 💡
+    </div>
+  </footer>
+
+  <!-- JAVASCRIPT PEDAGOGY & GAMEPLAY LOGIC -->
+  <script>
+    // --- COMPREHENSIVE QUESTION & EXPLANATION DATABASE (Curriculum CM2) ---
+    // Each level contains exactly 5 questions with 1st, 2nd and 3rd group verbs
+    const LEVELS_DATABASE = {
+      1: {
+        title: "Le Présent de l'indicatif",
+        tip: "Au présent, surveille les verbes en -cer (ç), -ger (ge) au pluriel, ainsi que les verbes du 3ème groupe en -dre, -ir ou -x !",
+        questions: [
+          {
+            sentence: "Nous {verbe} vers le stade de football.",
+            verb: "lancer",
+            group: "1er groupe",
+            correct: "lançons",
+            options: ["lancons", "lançons", "lancions", "lancent"],
+            explanations: {
+              "lançons": "Excellent ! Devant la lettre 'o', le 'c' a besoin d'une cédille 'ç' pour chanter le son [s]. Sinon, on lirait 'lan-cons' !",
+              "lancons": "Attention au piège de la cédille ! Sans le 'ç', le 'c' devant 'o' se prononce [k]. On lirait alors 'lancons'.",
+              "lancions": "Oups ! 'lancions' est conjugué à l'imparfait (avec un 'i'). Ici, nous demandons du présent.",
+              "lancent": "Faux. La terminaison '-ent' s'emploie avec la 3ème personne du pluriel (ils/elles). Avec 'nous', c'est '-ons' !"
+            }
+          },
+          {
+            sentence: "Tu {verbe} faire une partie de jeu vidéo avec moi ?",
+            verb: "vouloir",
+            group: "3e groupe",
+            correct: "veux",
+            options: ["veus", "veut", "veux", "voulois"],
+            explanations: {
+              "veux": "Parfait ! Les verbes 'vouloir' et 'pouvoir' prennent un '-x' au singulier avec 'je' et 'tu' au présent (je veux, tu veux).",
+              "veus": "Attention ! C'est un piège classique : 'vouloir' prend un '-x' et non un '-s' à la fin de 'tu' au présent.",
+              "veut": "Presque ! 'veut' se termine par un '-t' et s'accorde avec 'il' ou 'elle'. Pour 'tu', la terminaison correcte est '-x'.",
+              "voulois": "Non, cette forme n'existe pas en français moderne. On dit 'tu veux' au présent !"
+            }
+          },
+          {
+            sentence: "Elles {verbe} de lire ce super roman d'aventure.",
+            verb: "finir",
+            group: "2e groupe",
+            correct: "finissent",
+            options: ["finissent", "finisent", "finirent", "finis"],
+            explanations: {
+              "finissent": "Génial ! Au pluriel, les verbes du 2ème groupe (en -ir comme finir) prennent l'extension '-iss-' (elles fin-iss-ent).",
+              "finisent": "Attention à l'orthographe ! 'finir' s'écrit avec deux 's' ('finissent') pour produire le son [s] entre deux voyelles, sinon on lirait 'finisent' !",
+              "finirent": "Oups ! 'finirent' est du passé simple de l'indicatif. Ici, nous cherchons le présent.",
+              "finis": "Ce n'est pas le bon accord. 'finis' s'utilise avec 'je' ou 'tu' au présent (je finis, tu finis)."
+            }
+          },
+          {
+            sentence: "Je {verbe} mon sac à dos pour aller à l'école.",
+            verb: "prendre",
+            group: "3e groupe",
+            correct: "prends",
+            options: ["prend", "prent", "prends", "prenne"],
+            explanations: {
+              "prends": "Très bien ! Les verbes en -dre comme 'prendre', 'vendre' ou 'perdre' conservent leur 'd' et prennent un '-s' avec 'je' (je prends).",
+              "prend": "Attention ! 'prend' sans 's' s'écrit avec 'il/elle/on'. Avec 'je', il faut ajouter un '-s' à la fin.",
+              "prent": "Oups ! Attention à l'orthographe du radical : les verbes en -dre s'écrivent avec un 'd' (prends) et non un 't'.",
+              "prenne": "Non, 'prenne' est une forme du subjonctif présent. À l'indicatif présent, on écrit 'je prends'."
+            }
+          },
+          {
+            sentence: "Vous {verbe} de la limonade bien fraîche.",
+            verb: "boire",
+            group: "3e groupe",
+            correct: "buvez",
+            options: ["buvez", "boivez", "boivent", "buviez"],
+            explanations: {
+              "buvez": "Parfait ! Le verbe 'boire' change son radical au présent avec vous : 'buvez'. La terminaison est bien '-ez'.",
+              "boivez": "Oups, attention ! La forme 'boivez' n'existe pas, le radical change au pluriel pour devenir 'buv-' : 'vous buvez'.",
+              "boivent": "C'est l'accord pour le pluriel 'ils/elles boivent'. Avec 'vous', on écrit 'vous buvez'.",
+              "buviez": "Attention ! 'buviez' est de l'imparfait de l'indicatif (présence du 'i'). Au présent, c'est 'buvez'."
+            }
+          }
+        ]
+      },
+      2: {
+        title: "L'Imparfait de l'indicatif",
+        tip: "L'imparfait est très régulier ! Ses terminaisons sont toujours -ais, -ais, -ait, -ions, -iez, -aient. Attention aux radicaux !",
+        questions: [
+          {
+            sentence: "Chaque midi, elle {verbe} un bon fruit frais.",
+            verb: "manger",
+            group: "1er groupe",
+            correct: "mangeait",
+            options: ["mangait", "mangeait", "mangeat"],
+            explanations: {
+              "mangeait": "Excellent ! Pour les verbes en -ger, il ne faut surtout pas oublier le 'e' muet devant la lettre 'a' pour faire le son [j]. Sinon on prononcerait 'man-gait' !",
+              "mangait": "Piège classique ! Sans le 'e' intercalé, la lettre 'g' devant le 'a' se prononce dur [g]. On lirait 'mangait'.",
+              "mangeat": "Oups ! 'mangeat' ressemble au passé simple (il mangea). À l'imparfait, c'est 'mangeait'."
+            }
+          },
+          {
+            sentence: "En CM1, vous {verbe} de belles randonnées en forêt.",
+            verb: "faire",
+            group: "3e groupe",
+            correct: "faisiez",
+            options: ["faisiez", "fesiez", "faisez"],
+            explanations: {
+              "faisiez": "Super ! Le verbe 'faire' s'écrit toujours avec le radical 'fais-' à l'imparfait, même si on le prononce parfois comme un 'e'.",
+              "fesiez": "Attention ! C'est un piège orthographique. On prononce [fə-zje] mais on l'écrit avec la racine 'fais-' : 'faisiez'.",
+              "faisez": "Attention, 'faisez' n'existe pas ! On dit 'vous faites' au présent, et 'vous faisiez' à l'imparfait."
+            }
+          },
+          {
+            sentence: "L'année dernière, nous {verbe} l'histoire de France.",
+            verb: "étudier",
+            group: "1er groupe",
+            correct: "étudiions",
+            options: ["étudions", "étudiions", "étudierons", "étudiaient"],
+            explanations: {
+              "étudiions": "Exactement ! Le radical d'étudier est 'étudi-'. On lui ajoute la terminaison de l'imparfait '-ions'. Il y a donc deux 'i' à la suite !",
+              "étudions": "Piège ! 'étudions' avec un seul 'i' est la conjugaison au présent. À l'imparfait, il faut doubler le 'i' : 'étudiions'.",
+              "étudierons": "Oups ! 'étudierons' est conjugué au futur simple. Ici, l'expression 'L'année dernière' indique de l'imparfait.",
+              "étudiaient": "La terminaison '-aient' s'accorde avec 'ils/elles'. Avec 'nous', c'est '-ions'."
+            }
+          },
+          {
+            sentence: "Ils {verbe} leurs affaires avant de sortir en récréation.",
+            verb: "finir",
+            group: "2e groupe",
+            correct: "finissaient",
+            options: ["finissaient", "finissent", "finisaient", "finirent"],
+            explanations: {
+              "finissaient": "Bravo ! Pour les verbes du 2ème groupe, on insère '-iss-' entre le radical et les terminaisons de l'imparfait (finiss-aient).",
+              "finissent": "Oups ! 'finissent' est au présent de l'indicatif. À l'imparfait, on utilise la terminaison '-aient' : 'finissaient'.",
+              "finisaient": "Attention au son [s] ! Il faut doubler le 's' (finissaient) pour qu'il ne se transforme pas en [z] entre deux voyelles.",
+              "finirent": "Non, 'finirent' est du passé simple. À l'imparfait, on écrit 'ils finissaient'."
+            }
+          },
+          {
+            sentence: "Tu {verbe} ton stylo dans ta trousse tous les soirs.",
+            verb: "prendre",
+            group: "3e groupe",
+            correct: "prenais",
+            options: ["prenais", "prendais", "prendrait", "prenait"],
+            explanations: {
+              "prenais": "Excellent ! Les verbes en -dre comme 'prendre' perdent leur 'd' au profit du radical 'pren-' à l'imparfait.",
+              "prendais": "Oups, attention ! On ne dit pas 'tu prendais', le 'd' disparaît à l'imparfait pour donner 'tu prenais'.",
+              "prendrait": "Non, 'prendrait' est au conditionnel présent. À l'imparfait de l'indicatif, on écrit 'tu prenais'.",
+              "prenait": "C'est le bon radical mais la mauvaise terminaison. '-ait' s'accorde avec 'il/elle'. Pour 'tu', c'est '-ais'."
+            }
+          }
+        ]
+      },
+      3: {
+        title: "Le Futur Simple",
+        tip: "Au futur, on garde souvent l'infinitif en entier, puis on ajoute : -ai, -as, -a, -ons, -ez, -ont. Attention aux verbes irréguliers !",
+        questions: [
+          {
+            sentence: "La semaine prochaine, je {verbe} t'aider pour ton projet.",
+            verb: "pouvoir",
+            group: "3e groupe",
+            correct: "pourrai",
+            options: ["pouvoirai", "pourrai", "pourrais", "pourra"],
+            explanations: {
+              "pourrai": "Très bien ! Le verbe 'pouvoir' est irrégulier : son radical change au futur et prend deux 'r' (pourr-) + la terminaison '-ai' pour 'je'.",
+              "pouvoirai": "Oups ! C'est logique de vouloir coller la terminaison à l'infinitif, mais 'pouvoir' est irrégulier : on écrit 'pourrai'.",
+              "pourrais": "Attention ! La terminaison '-ais' correspond au présent du conditionnel. Au futur, avec 'je', c'est '-ai'.",
+              "pourra": "C'est la forme accordée avec 'il/elle'. Avec 'je', la terminaison du futur est toujours '-ai'."
+            }
+          },
+          {
+            sentence: "Pour le marathon, nous {verbe} le plus vite possible.",
+            verb: "courir",
+            group: "3e groupe",
+            correct: "courrons",
+            options: ["courrons", "courerons", "courons", "courions"],
+            explanations: {
+              "courrons": "Bien joué ! Le verbe 'courir' prend deux 'r' au futur simple : 'nous courrons'.",
+              "courerons": "Attention, cette forme n'existe pas ! On ne dit pas 'courerons' mais directement 'courrons'.",
+              "courons": "C'est du présent de l'indicatif ! Au futur simple, on dit 'nous courrons'.",
+              "courions": "Attention ! 'courions' est la forme de l'imparfait. Le futur est 'courrons'."
+            }
+          },
+          {
+            sentence: "Tu {verbe} la table avant de manger.",
+            verb: "nettoyer",
+            group: "1er groupe",
+            correct: "nettoieras",
+            options: ["nettoieras", "nettoyeras", "nettoiera", "nettoierais"],
+            explanations: {
+              "nettoieras": "Parfait ! Les verbes en -oyer (comme nettoyer) changent leur 'y' en 'i' devant un 'e' muet au futur.",
+              "nettoyeras": "Attention ! La règle classique transforme le 'y' en 'i' pour faciliter la prononciation devant le 'e' muet : 'nettoieras'.",
+              "nettoiera": "Presque ! N'oublie pas que la terminaison du futur avec 'tu' se finit toujours par un '-s' : '-as' (tu nettoieras).",
+              "nettoierais": "C'est du conditionnel présent (avec un 's' à la fin). Au futur simple, la terminaison est '-as' (nettoieras)."
+            }
+          },
+          {
+            sentence: "Elles {verbe} leur croissance très rapidement.",
+            verb: "finir",
+            group: "2e groupe",
+            correct: "finiront",
+            options: ["finiront", "finissent", "finirent", "finis"],
+            explanations: {
+              "finiront": "Génial ! Pour les verbes du 2ème groupe au futur, on écrit l'infinitif entier 'finir' + la terminaison '-ont'.",
+              "finissent": "Oups ! 'finissent' est au présent de l'indicatif. Au futur simple, on écrit 'elles finiront'.",
+              "finirent": "Attention, 'finirent' est au passé simple. Pour exprimer le futur, la bonne réponse est 'finiront'.",
+              "finis": "C'est la forme du présent ou du passé simple pour 'je/tu'. Avec 'elles' au futur, c'est '-ont' !"
+            }
+          },
+          {
+            sentence: "Vous {verbe} des pommes récoltées dans le verger.",
+            verb: "manger",
+            group: "1er groupe",
+            correct: "mangerez",
+            options: ["mangerez", "mangerait", "mangez", "mangeriez"],
+            explanations: {
+              "mangerez": "Exact ! Pour les verbes du 1er groupe au futur, on prend l'infinitif 'manger' auquel on ajoute la terminaison '-ez'.",
+              "mangerait": "Oups ! La terminaison '-ait' correspond à la 3e personne du singulier de l'imparfait ou du conditionnel.",
+              "mangez": "Attention ! 'mangez' est la conjugaison au présent de l'indicatif ou à l'impératif. Au futur, c'est 'mangerez'.",
+              "mangeriez": "C'est du conditionnel présent (présence du 'i'). Au futur simple, on dit 'vous mangerez'."
+            }
+          }
+        ]
+      },
+      4: {
+        title: "Le Passé Composé",
+        tip: "Le passé composé nécessite l'auxiliaire être ou avoir au présent + le participe passé. Attention aux accords !",
+        questions: [
+          {
+            sentence: "Mes deux petites sœurs {verbe} à la montagne hier matin.",
+            verb: "partir",
+            group: "3e groupe",
+            correct: "sont parties",
+            options: ["ont parti", "sont parti", "sont parties", "sont partis"],
+            explanations: {
+              "sont parties": "Fantastique ! Le verbe 'partir' se conjugue avec l'auxiliaire 'être'. On accorde donc le participe passé avec le sujet féminin pluriel (sœurs -> -es).",
+              "ont parti": "Oups ! Le verbe 'partir' se conjugue avec l'auxiliaire 'être' au passé composé (elles sont...).",
+              "sont parti": "Attention ! Avec l'auxiliaire 'être', on doit absolument accorder le participe passé en genre et en nombre avec le sujet 'Mes sœurs' (féminin pluriel).",
+              "sont partis": "Presque ! 'sœurs' est un sujet féminin. Il faut donc accorder le participe passé au féminin pluriel '-ies' (sont parties)."
+            }
+          },
+          {
+            sentence: "Vous {verbe} de la tarte aux pommes.",
+            verb: "manger",
+            group: "1er groupe",
+            correct: "avez mangé",
+            options: ["avez mangé", "avez mangés", "êtes mangé", "avez manger"],
+            explanations: {
+              "avez mangé": "Bravo ! Avec l'auxiliaire 'avoir', le participe passé ne s'accorde pas avec le sujet (vous). On écrit donc 'mangé'.",
+              "avez mangés": "Piège ! Avec l'auxiliaire 'avoir', on n'accorde pas le participe passé avec le sujet. 'mangé' reste invariable ici.",
+              "êtes mangé": "Oups ! On utilise l'auxiliaire 'avoir' pour le verbe manger. 'êtes mangé' signifierait qu'on vous a mangé vous-même !",
+              "avez manger": "Attention à la finale ! Le participe passé s'écrit '-é' (mangé) et non avec l'infinitif en '-er' (manger)."
+            }
+          },
+          {
+            sentence: "Nous {verbe} beaucoup de chance aujourd'hui.",
+            verb: "avoir",
+            group: "3e groupe",
+            correct: "avons eu",
+            options: ["avons eu", "avons eut", "avons u", "avons eus"],
+            explanations: {
+              "avons eu": "Excellent ! Le participe passé du verbe 'avoir' s'écrit 'eu' (qui se prononce comme la lettre 'u').",
+              "avons eut": "Attention à l'orthographe ! Le participe passé 'eu' ne prend pas de 't' muet à la fin. Le 't' est réservé au passé simple.",
+              "avons u": "Oups ! Bien que la prononciation ressemble à la lettre 'u', l'orthographe correcte du participe passé d'avoir est bien 'eu'.",
+              "avons eus": "Incorrection. Le participe passé employé avec l'auxiliaire 'avoir' ne s'accorde pas avec le sujet 'nous' ici."
+            }
+          },
+          {
+            sentence: "Tu {verbe} la bonne réponse parmi les choix.",
+            verb: "choisir",
+            group: "2e groupe",
+            correct: "as choisi",
+            options: ["as choisi", "es choisi", "as choisit", "a choisi"],
+            explanations: {
+              "as choisi": "Parfait ! Le verbe 'choisir' est du 2ème groupe, son participe passé se termine par '-i'. Avec l'auxiliaire 'avoir' (as), il n'y a pas d'accord.",
+              "es choisi": "Oups ! On utilise l'auxiliaire 'avoir' pour conjuguer le verbe 'choisir' au passé composé (tu as choisi).",
+              "as choisit": "Attention ! Le participe passé du verbe choisir s'écrit simplement 'choisi' sans 't' muet à la fin.",
+              "a choisi": "C'est la conjugaison pour 'il/elle a choisi'. Avec 'tu', l'auxiliaire avoir prend un '-s' : 'tu as choisi'."
+            }
+          },
+          {
+            sentence: "Ils {verbe} de lire leur leçon de géographie.",
+            verb: "finir",
+            group: "2e groupe",
+            correct: "ont fini",
+            options: ["ont fini", "sont finis", "ont finis", "ont finirent"],
+            explanations: {
+              "ont fini": "Excellent ! Le verbe 'finir' se conjugue avec l'auxiliaire 'avoir' (ont). Le participe passé reste invariable au masculin singulier 'fini'.",
+              "sont finis": "Oups ! Pour le verbe finir à la voix active, on utilise l'auxiliaire 'avoir' : 'ils ont fini'.",
+              "ont finis": "Piège ! Avec l'auxiliaire 'avoir', on n'accorde pas le participe passé avec le sujet. On écrit donc 'fini' sans 's'.",
+              "ont finirent": "Attention ! 'finirent' est une forme du passé simple. Le passé composé réclame l'auxiliaire + le participe passé : 'ont fini'."
+            }
+          }
+        ]
+      },
+      5: {
+        title: "Le Passé Simple",
+        tip: "Le passé simple est le temps du récit historique. Les verbes du 1er groupe se terminent par -a-, les autres en -i- ou -u-.",
+        questions: [
+          {
+            sentence: "Soudain, nous {verbe} à rire de bon cœur.",
+            verb: "commencer",
+            group: "1er groupe",
+            correct: "commençâmes",
+            options: ["commencames", "commençâmes", "commencèrent", "commencions"],
+            explanations: {
+              "commençâmes": "Absolument parfait ! Pour les verbes en -cer au passé simple, on ajoute la cédille 'ç' devant le 'a' ET l'accent circonflexe indispensable avec 'nous' (-âmes).",
+              "commencames": "Deux pièges ici ! Il manque la cédille 'ç' (on lirait commen-kames) et l'accent circonflexe sur le 'a' de la terminaison '-âmes'.",
+              "commencèrent": "Cette terminaison est correcte pour la 3ème personne du pluriel (ils commencèrent), mais ici le sujet est 'nous'.",
+              "commencions": "Attention ! 'commencions' est de l'imparfait. Le passé simple est 'commençâmes'."
+            }
+          },
+          {
+            sentence: "Le chevalier {verbe} terrasser le terrible dragon.",
+            verb: "pouvoir",
+            group: "3e groupe",
+            correct: "put",
+            options: ["pout", "put", "pût", "purent"],
+            explanations: {
+              "put": "Parfait ! 'pouvoir' a un passé simple en '-u-' (je pus, tu pus, il put). Pas d'accent circonflexe à la 3ème personne du singulier.",
+              "pout": "Oups ! Cette forme n'existe pas en conjugaison française. C'est le radical '-u-' qu'il faut utiliser : 'il put'.",
+              "pût": "Attention au piège de l'accent ! L'accent circonflexe au passé simple s'ajoute uniquement avec 'nous' (-ûmes) et 'vous' (-ûtes). Avec 'il', c'est 'put'.",
+              "purent": "C'est l'accord correct pour le pluriel 'ils purent'. Pour un sujet singulier, c'est 'put'."
+            }
+          },
+          {
+            sentence: "Soudain, je {verbe} un grand cri de joie.",
+            verb: "pousser",
+            group: "1er groupe",
+            correct: "poussai",
+            options: ["poussai", "poussa", "poussas", "poussais"],
+            explanations: {
+              "poussai": "Bravo ! Au passé simple, les verbes du 1er groupe (en -er) prennent la terminaison '-ai' avec 'je' (je poussai).",
+              "poussa": "Presque ! 'poussa' se termine par un 'a' et s'utilise avec 'il/elle/on'. Avec 'je', c'est 'poussai'.",
+              "poussas": "Attention ! 'poussas' se termine par '-as' et s'accorde avec 'tu'. Pour 'je', c'est 'poussai'.",
+              "poussais": "Attention ! La terminaison '-ais' est celle de l'imparfait. Au passé simple, pour le 1er groupe, c'est '-ai'."
+            }
+          },
+          {
+            sentence: "Cette année-là, ils {verbe} le défi de conjugaison.",
+            verb: "finir",
+            group: "2e groupe",
+            correct: "finirent",
+            options: ["finirent", "finissaient", "finissent", "finissant"],
+            explanations: {
+              "finirent": "Excellent ! Les verbes du 2ème groupe au passé simple se terminent par '-irent' avec 'ils/elles' (ils finirent).",
+              "finissaient": "Oups ! 'finissaient' est à l'imparfait. Au passé simple, la terminaison est '-irent'.",
+              "finissent": "C'est la forme du présent de l'indicatif. Pour le passé simple de la 3e personne du pluriel, on emploie 'finirent'.",
+              "finissant": "Attention ! 'finissant' est le participe présent du verbe finir, pas une forme conjuguée."
+            }
+          },
+          {
+            sentence: "À ces mots, tu {verbe} un pas en arrière.",
+            verb: "faire",
+            group: "3e groupe",
+            correct: "fis",
+            options: ["fis", "fit", "faisas", "fisses"],
+            explanations: {
+              "fis": "Très bien ! Le verbe faire au passé simple s'écrit avec la voyelle 'i' : je fis, tu fis.",
+              "fit": "Presque ! 'fit' se termine par un 't' muet pour s'accorder avec 'il/elle/on'. Avec 'tu', c'est 'fis'.",
+              "faisas": "Oups ! Cette forme n'existe pas. 'faire' est un verbe du 3e groupe très irrégulier : son passé simple commence par 'fi-'.",
+              "fisses": "Attention ! 'fisses' est une forme du subjonctif imparfait. Au passé simple, c'est 'tu fis'."
+            }
+          }
+        ]
+      },
+      6: {
+        title: "Le Grand Mix CM2 👑",
+        tip: "Tous les temps étudiés sont mélangés ici ! Analyse le mot indicateur (demain, hier, soudain, autrefois...) pour trouver le bon temps.",
+        questions: [] // Populated dynamically by mixing questions from all levels
+      }
+    };
+
+    // --- AUDIO SYSTEM (Web Audio API) ---
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    let isMuted = false;
+
+    function playTone(freq, duration, type = "sine", delay = 0) {
+      if (isMuted) return;
+      setTimeout(() => {
+        try {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+          
+          gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+          
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          
+          osc.start();
+          osc.stop(audioCtx.currentTime + duration);
+        } catch (e) {
+          console.log("Audio non supporté par le navigateur.");
+        }
+      }, delay * 1000);
+    }
+
+    function playSoundSuccess() {
+      playTone(523.25, 0.1, "triangle"); // C5
+      playTone(659.25, 0.1, "triangle", 0.08); // E5
+      playTone(783.99, 0.25, "sine", 0.16); // G5
+    }
+
+    function playSoundError() {
+      playTone(220.00, 0.15, "sawtooth"); // A3
+      playTone(185.00, 0.3, "sawtooth", 0.12); // F#3
+    }
+
+    function playSoundVictory() {
+      const notes = [261.63, 329.63, 392.00, 523.25, 659.25, 783.99, 1046.50];
+      notes.forEach((note, index) => {
+        playTone(note, 0.15, "sine", index * 0.1);
+      });
+    }
+
+    function playSoundTick() {
+      playTone(880.00, 0.03, "sine"); // High-pitched short sound for timer stress warning
+    }
+
+    function toggleMute() {
+      isMuted = !isMuted;
+      document.getElementById("icon-sound-on").classList.toggle("hidden", isMuted);
+      document.getElementById("icon-sound-off").classList.toggle("hidden", !isMuted);
+    }
+
+    // --- GAME CONTROL & STATE ---
+    let currentLevel = 1;
+    let questionsList = [];
+    let currentQuestionIndex = 0;
+    let score = 0;
+    let answered = false;
+
+    // Timer state variables
+    let timerMode = "none"; // Options: "none", "cool" (20s), "fast" (10s)
+    let timerInterval = null;
+    let timeLeft = 0;
+    let maxTime = 0;
+
+    // Handle Timer Mode Buttons Selection
+    function selectTimerMode(mode) {
+      timerMode = mode;
+      
+      // Reset styles for all three timer buttons
+      const btnNone = document.getElementById("timer-btn-none");
+      const btnCool = document.getElementById("timer-btn-cool");
+      const btnFast = document.getElementById("timer-btn-fast");
+
+      [btnNone, btnCool, btnFast].forEach(btn => {
+        btn.className = "px-3 py-1.5 rounded-xl text-xs md:text-sm font-bold border-2 transition-all bg-white border-indigo-300 text-indigo-700 hover:bg-indigo-50";
+      });
+
+      // Highlight the selected one
+      const selectedBtn = document.getElementById(`timer-btn-${mode}`);
+      if (selectedBtn) {
+        selectedBtn.className = "px-3 py-1.5 rounded-xl text-xs md:text-sm font-bold border-2 transition-all bg-indigo-600 border-indigo-600 text-white shadow-sm";
+      }
+
+      playTone(440, 0.05, "sine"); // select feedback sound
+    }
+
+    function backToMenu() {
+      stopTimer();
+      document.getElementById("screen-game").classList.add("hidden");
+      document.getElementById("screen-victory").classList.add("hidden");
+      document.getElementById("screen-selection").classList.remove("hidden");
+    }
+
+    function showRules() {
+      document.getElementById("modal-rules").classList.remove("hidden");
+    }
+
+    function hideRules() {
+      document.getElementById("modal-rules").classList.add("hidden");
+    }
+
+    // --- LEVEL ENGINE ---
+    function startLevel(levelId) {
+      currentLevel = levelId;
+      currentQuestionIndex = 0;
+      score = 0;
+      answered = false;
+      
+      const config = LEVELS_DATABASE[levelId];
+      document.getElementById("game-level-title").textContent = config.title;
+      document.getElementById("level-grammar-tip").textContent = config.tip;
+      
+      // Set up the limit time according to options chosen
+      if (timerMode === "none") {
+        maxTime = 0;
+        document.getElementById("game-timer-wrapper").classList.add("hidden");
+        document.getElementById("timer-bar-container").classList.add("hidden");
+      } else {
+        maxTime = timerMode === "cool" ? 20 : 10;
+        document.getElementById("game-timer-wrapper").classList.remove("hidden");
+        document.getElementById("timer-bar-container").classList.remove("hidden");
+      }
+
+      // Load questions
+      if (levelId === 6) {
+        // Collect randomly 5 questions from all other levels to build a super mix
+        let allQuestions = [];
+        for (let i = 1; i <= 5; i++) {
+          allQuestions = allQuestions.concat(LEVELS_DATABASE[i].questions);
+        }
+        shuffleArray(allQuestions);
+        questionsList = allQuestions.slice(0, 5);
+      } else {
+        // Shallow copy questions and shuffle
+        questionsList = [...config.questions];
+        shuffleArray(questionsList);
+      }
+
+      // Initialise UI
+      document.getElementById("companion-avatar").innerHTML = "🦉";
+      document.getElementById("companion-feedback").innerHTML = `
+        <span class="font-cartoon text-indigo-600 block mb-1">C'est parti ! 🦉</span> 
+        Bienvenue dans le défi : <br><strong>${config.title}</strong>. Réponds aux questions avec soin !
+      `;
+
+      loadQuestion();
+
+      document.getElementById("screen-selection").classList.add("hidden");
+      document.getElementById("screen-victory").classList.add("hidden");
+      document.getElementById("screen-game").classList.remove("hidden");
+    }
+
+    function loadQuestion() {
+      answered = false;
+      document.getElementById("btn-next").classList.add("hidden");
+      
+      const question = questionsList[currentQuestionIndex];
+      
+      // Update score board
+      document.getElementById("stat-progress").textContent = `${currentQuestionIndex + 1}/${questionsList.length}`;
+      document.getElementById("stat-score").textContent = `${score}/${questionsList.length}`;
+      
+      // Calculate star bar
+      updateStarsLive();
+
+      // Progress bar percentage
+      const progressPercent = ((currentQuestionIndex) / questionsList.length) * 100;
+      document.getElementById("progress-bar").style.width = `${progressPercent}%`;
+
+      // Display question text
+      const sentenceHTML = question.sentence.replace(
+        "{verbe}", 
+        `<span class="bg-indigo-50 px-3 py-1 rounded-xl border-2 border-dashed border-indigo-300 text-indigo-600 inline-block font-mono font-bold font-cartoon">(${question.verb})</span>`
+      );
+      document.getElementById("question-text").innerHTML = sentenceHTML;
+
+      // Update Verb Group Indicator
+      const groupIndicator = document.getElementById("verb-group-indicator");
+      if (groupIndicator && question.group) {
+        groupIndicator.textContent = question.group;
+        // Color-code the group for playful visual memory
+        if (question.group === "1er groupe") {
+          groupIndicator.className = "text-xs font-bold text-emerald-700 bg-emerald-100 px-2 py-1 rounded-lg";
+        } else if (question.group === "2e groupe") {
+          groupIndicator.className = "text-xs font-bold text-blue-700 bg-blue-100 px-2 py-1 rounded-lg";
+        } else {
+          groupIndicator.className = "text-xs font-bold text-purple-700 bg-purple-100 px-2 py-1 rounded-lg";
+        }
+      }
+
+      // Render options
+      const optionsContainer = document.getElementById("options-container");
+      optionsContainer.innerHTML = "";
+
+      let options = [...question.options];
+      options = [...new Set(options)];
+      shuffleArray(options);
+
+      options.forEach(opt => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn bg-white hover:bg-indigo-50 border-2 border-indigo-200 text-slate-800 font-cartoon text-base md:text-lg py-4 px-6 rounded-2xl shadow-sm text-center font-bold active:scale-95";
+        btn.textContent = opt;
+        btn.onclick = () => selectOption(opt, btn);
+        optionsContainer.appendChild(btn);
+      });
+
+      // Launch Timer if active
+      if (maxTime > 0) {
+        startTimer();
+      }
+    }
+
+    // --- TIMER ENGINE ---
+    function startTimer() {
+      stopTimer(); // Clean up previous timer
+      timeLeft = maxTime;
+      updateTimerUI();
+
+      timerInterval = setInterval(() => {
+        timeLeft--;
+        updateTimerUI();
+
+        // Sound warning on final 3 seconds
+        if (timeLeft > 0 && timeLeft <= 3) {
+          playSoundTick();
+        }
+
+        if (timeLeft <= 0) {
+          handleTimeOut();
+        }
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }
+
+    function updateTimerUI() {
+      const timerLabel = document.getElementById("stat-timer");
+      const timerBar = document.getElementById("timer-bar");
+
+      timerLabel.textContent = `${timeLeft}s`;
+
+      // Calculate percentage width of the bar
+      const percentage = (timeLeft / maxTime) * 100;
+      timerBar.style.width = `${percentage}%`;
+
+      // Change bar color depending on remaining time
+      if (percentage <= 30) {
+        timerBar.className = "h-full bg-red-500 transition-all duration-1000 linear";
+      } else if (percentage <= 60) {
+        timerBar.className = "h-full bg-amber-400 transition-all duration-1000 linear";
+      } else {
+        timerBar.className = "h-full bg-emerald-500 transition-all duration-1000 linear";
+      }
+    }
+
+    // Time's up event handler
+    function handleTimeOut() {
+      if (answered) return;
+      answered = true;
+      stopTimer();
+
+      const question = questionsList[currentQuestionIndex];
+      const avatar = document.getElementById("companion-avatar");
+
+      playSoundError();
+      avatar.innerHTML = "⏰";
+
+      // Disable buttons
+      const buttons = document.querySelectorAll(".option-btn");
+      buttons.forEach(btn => {
+        btn.disabled = true;
+        // Paint the correct one in green so the child can see the answer
+        if (btn.textContent === question.correct) {
+          btn.className = "option-btn bg-emerald-50 border-4 border-emerald-400 text-emerald-800 font-cartoon text-base md:text-lg py-4 px-6 rounded-2xl shadow-sm text-center font-bold opacity-80";
+        }
+      });
+
+      // Show corrected sentence
+      const correctedSentence = question.sentence.replace(
+        "{verbe}", 
+        `<span class="bg-rose-100 px-3 py-1 rounded-xl border-2 border-rose-400 text-rose-700 inline-block font-bold">Temps écoulé !</span> <span class="bg-emerald-100 px-3 py-1 rounded-xl border-2 border-emerald-500 text-emerald-700 inline-block font-bold">${question.correct}</span>`
+      );
+      document.getElementById("question-text").innerHTML = correctedSentence;
+
+      // Special explanation for running out of time
+      document.getElementById("companion-feedback").innerHTML = `
+        <span class="text-rose-600 font-cartoon text-sm font-bold block mb-1">Oh non, le temps s'est écoulé ! 🦉</span>
+        <p class="text-xs sm:text-sm mb-2">Il fallait conjuguer avec : <strong>${question.correct}</strong>.</p>
+        <p class="text-[11px] text-indigo-900 font-semibold bg-indigo-50 p-2 rounded-lg mt-1">
+          💡 Règle : ${question.explanations[question.correct] || question.hint || "Révise la terminaison pour aller plus vite la prochaine fois !"}
+        </p>
+      `;
+
+      // Show next button
+      document.getElementById("btn-next").classList.remove("hidden");
+    }
+
+    function selectOption(selectedOpt, btnElement) {
+      if (answered) return;
+      answered = true;
+      stopTimer(); // Pause timer since option was picked
+
+      const question = questionsList[currentQuestionIndex];
+      const isCorrect = (selectedOpt === question.correct);
+
+      // Disable all option buttons
+      const buttons = document.querySelectorAll(".option-btn");
+      buttons.forEach(btn => btn.disabled = true);
+
+      // Change Albus avatar state based on response
+      const avatar = document.getElementById("companion-avatar");
+
+      if (isCorrect) {
+        score++;
+        playSoundSuccess();
+        avatar.innerHTML = "🎉";
+        avatar.classList.add("scale-110");
+        setTimeout(() => avatar.classList.remove("scale-110"), 400);
+
+        // Highlight correct option in green
+        btnElement.className = "option-btn bg-emerald-100 border-4 border-emerald-500 text-emerald-900 font-cartoon text-base md:text-lg py-4 px-6 rounded-2xl shadow-md text-center font-bold";
+        
+        // Beautiful green replacement in sentence
+        const filledSentence = question.sentence.replace(
+          "{verbe}", 
+          `<span class="bg-emerald-100 px-3 py-1 rounded-xl border-2 border-emerald-500 text-emerald-700 inline-block font-bold">${question.correct}</span>`
+        );
+        document.getElementById("question-text").innerHTML = filledSentence;
+
+        // Custom explanations feedback
+        document.getElementById("companion-feedback").innerHTML = `
+          <span class="text-emerald-600 font-cartoon text-sm font-bold block mb-1">Bravo ! C'est tout à fait ça ! 🦉</span>
+          <p class="text-xs sm:text-sm">${question.explanations[selectedOpt] || "Très bon accord !"}</p>
+        `;
+
+      } else {
+        playSoundError();
+        avatar.innerHTML = "🧐";
+
+        // Highlight selected incorrect option in red, and correct option in green
+        btnElement.className = "option-btn bg-rose-100 border-4 border-rose-500 text-rose-900 font-cartoon text-base md:text-lg py-4 px-6 rounded-2xl shadow-md text-center font-bold";
+        
+        // Find correct button and paint it green
+        buttons.forEach(btn => {
+          if (btn.textContent === question.correct) {
+            btn.className = "option-btn bg-emerald-50 border-4 border-emerald-400 text-emerald-800 font-cartoon text-base md:text-lg py-4 px-6 rounded-2xl shadow-sm text-center font-bold opacity-80";
+          }
+        });
+
+        // Show corrected sentence
+        const correctedSentence = question.sentence.replace(
+          "{verbe}", 
+          `<span class="bg-rose-100 px-3 py-1 rounded-xl border-2 border-rose-400 text-rose-700 inline-block font-bold line-through">${selectedOpt}</span> <span class="bg-emerald-100 px-3 py-1 rounded-xl border-2 border-emerald-500 text-emerald-700 inline-block font-bold">${question.correct}</span>`
+        );
+        document.getElementById("question-text").innerHTML = correctedSentence;
+
+        // Specialized explanation from db
+        const explanation = question.explanations[selectedOpt] || "Réfléchis bien à la terminaison de ce verbe.";
+        document.getElementById("companion-feedback").innerHTML = `
+          <span class="text-rose-600 font-cartoon text-sm font-bold block mb-1">Oups ! Ce n'est pas le bon accord... 🦉</span>
+          <p class="text-xs sm:text-sm">${explanation}</p>
+        `;
+      }
+
+      // Update score display again
+      document.getElementById("stat-score").textContent = `${score}/${questionsList.length}`;
+      updateStarsLive();
+
+      // Show next button
+      document.getElementById("btn-next").classList.remove("hidden");
+    }
+
+    function nextQuestion() {
+      currentQuestionIndex++;
+      if (currentQuestionIndex < questionsList.length) {
+        loadQuestion();
+        document.getElementById("companion-avatar").innerHTML = "🦉";
+      } else {
+        triggerVictory();
+      }
+    }
+
+    // --- STARS CALCULATOR ---
+    function updateStarsLive() {
+      const starsDisplay = document.getElementById("stars-display");
+      
+      // Dynamically display potential stars
+      if (score === currentQuestionIndex + 1 || currentQuestionIndex === 0) {
+        starsDisplay.textContent = "⭐⭐⭐";
+      } else if (score >= Math.floor(questionsList.length * 0.6)) {
+        starsDisplay.textContent = "⭐⭐";
+      } else {
+        starsDisplay.textContent = "⭐";
+      }
+    }
+
+    // --- VICTORY SCREEN TRIGGER ---
+    function triggerVictory() {
+      stopTimer();
+      playSoundVictory();
+
+      // Final progress bar complete
+      document.getElementById("progress-bar").style.width = "100%";
+
+      document.getElementById("victory-score").textContent = `${score} / ${questionsList.length}`;
+      
+      const starsDisplay = document.getElementById("victory-stars");
+      const commentary = document.getElementById("victory-commentary");
+      const emoji = document.getElementById("victory-emoji");
+      const title = document.getElementById("victory-title");
+
+      // Custom message depending on achievements
+      if (score === questionsList.length) {
+        starsDisplay.textContent = "⭐⭐⭐";
+        title.textContent = "Incroyable ! Sans-Faute !";
+        title.className = "font-cartoon text-3xl md:text-4xl text-emerald-600 mb-2";
+        commentary.textContent = "Magnifique ! Tu es un vrai champion de conjugaison. Albus est extrêmement fier de toi, tu maîtrises parfaitement toutes les difficultés de ce niveau ! 🏆";
+        emoji.textContent = "👑";
+      } else if (score >= questionsList.length - 2) {
+        starsDisplay.textContent = "⭐⭐";
+        title.textContent = "Superbe Travail !";
+        title.className = "font-cartoon text-3xl md:text-4xl text-indigo-600 mb-2";
+        commentary.textContent = "C'est un excellent résultat ! Tu as très bien compris la majorité des règles de conjugaison. Continue ton entraînement pour décrocher la 3ème étoile ! 👍";
+        emoji.textContent = "🌟";
+      } else {
+        starsDisplay.textContent = "⭐";
+        title.textContent = "Entraînement Terminé !";
+        title.className = "font-cartoon text-3xl md:text-4xl text-amber-600 mb-2";
+        commentary.textContent = "Félicitations pour tes efforts ! Tu as terminé le défi. Relis bien les précieux conseils d'Albus pour surmonter les prochains pièges et retente ta chance ! 💪";
+        emoji.textContent = "📝";
+      }
+
+      // Display result screen
+      document.getElementById("screen-game").classList.add("hidden");
+      document.getElementById("screen-victory").classList.remove("hidden");
+    }
+
+    // --- SHUFFLE UTILITY ---
+    function shuffleArray(array) {
+      for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+      }
+    }
+  </script>
+</body>
+</html>
